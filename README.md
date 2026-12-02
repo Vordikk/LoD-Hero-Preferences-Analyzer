@@ -61,8 +61,8 @@ dotnet publish src/LoDHeroPreferencesAnalyzer.csproj -c Release -r win-x64 --sel
 
 Both Windows x64 variants have no console window. GitHub Actions builds both EXEs and uploads them together as a workflow artifact:
 
-- `LoDHeroPreferencesAnalyzer-win-x64-standalone.exe`: includes the .NET runtime.
-- `LoDHeroPreferencesAnalyzer-win-x64-runtime-required.exe`: requires the .NET 10 Desktop Runtime (x64).
+- `LoDHeroAnalyzer-Standalone.exe`: includes the .NET runtime.
+- `LoDHeroAnalyzer.exe`: requires the .NET 10 Desktop Runtime (x64).
 
 Pushing a version tag such as `v1.0.0` runs the tests, builds both variants, and creates a single GitHub Release containing both files.
 
