@@ -2,6 +2,7 @@ name: Build Windows EXE
 on:
   push:
     branches: [main]
+    tags: ['v*']
     paths:
       - 'src/**'
       - 'tests/**'
@@ -20,10 +21,43 @@ jobs:
           dotnet-version: '10.0.x'
       - name: Test replay analyzer
         run: dotnet run --project tests/ReplayAnalyzer.Tests.csproj -c Release
-      - name: Publish portable EXE
-        run: dotnet publish src/LoDHeroPreferencesAnalyzer.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -p:DebugSymbols=false -o artifacts
+      - name: Publish both Windows EXE variants
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $versionArgs = @()
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            $versionArgs = @("-p:Version=$($env:GITHUB_REF_NAME.Substring(1))")
+          }
+          $common = @('src/LoDHeroPreferencesAnalyzer.csproj', '-c', 'Release', '-r', 'win-x64', '-p:PublishSingleFile=true', '-p:DebugType=None', '-p:DebugSymbols=false') + $versionArgs
+          dotnet publish @common --self-contained true -p:IncludeNativeLibrariesForSelfExtract=true -o artifacts/standalone
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet publish @common --self-contained false -o artifacts/runtime-required
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force -Path artifacts/release | Out-Null
+          Copy-Item artifacts/standalone/LoDHeroPreferencesAnalyzer.exe artifacts/release/LoDHeroPreferencesAnalyzer-win-x64-standalone.exe
+          Copy-Item artifacts/runtime-required/LoDHeroPreferencesAnalyzer.exe artifacts/release/LoDHeroPreferencesAnalyzer-win-x64-runtime-required.exe
       - uses: actions/upload-artifact@v4
         with:
           name: LoD-Hero-Preferences-Analyzer-win-x64
-          path: artifacts/LoDHeroPreferencesAnalyzer.exe
+          path: artifacts/release/*.exe
           if-no-files-found: error
+  release:
+    if: github.ref_type == 'tag' && startsWith(github.ref_name, 'v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: LoD-Hero-Preferences-Analyzer-win-x64
+          path: release
+      - name: Publish one GitHub Release with both EXEs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release create "$GITHUB_REF_NAME" release/*.exe --verify-tag --title "LoD Hero Preferences Analyzer $GITHUB_REF_NAME" --notes "Choose standalone for a bundled .NET runtime, or runtime-required if .NET 10 Desktop Runtime (x64) is already installed. Both variants have identical functionality."
