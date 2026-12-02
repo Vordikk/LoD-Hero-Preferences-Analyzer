@@ -35,7 +35,7 @@ Check(report.Heroes.Single(x => x.Name == "Dirty Assassin").Count == 2, "Aliases
 Check(report.Heroes.Single(x => x.Name == "Bag Bear").Status == SkinStatus.Available, "Bag Bear");
 Check(report.Heroes.Single(x => x.Name == "Lone Druid").Status == SkinStatus.Available, "Lone Druid separate");
 Check(report.Heroes.Single(x => x.Name == "New Hero").Status == SkinStatus.Unknown, "Unknown hero");
-Check(report.FormatRow(report.Heroes[0]).StartsWith("[-]"), "No skins marker");
+Check(report.FormatRow(report.Heroes[0]).StartsWith("[−]"), "No skins marker");
 Check(report.FormatRow(report.Heroes.Single(x => x.Name == "Morphling")).StartsWith("[+]"), "Available marker");
 Check(ReplayAnalyzer.Analyze([], heroes, skins).Total == 0, "Empty input");
 var aliases = heroes.BuildAliases();
