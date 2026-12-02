@@ -1,4 +1,5 @@
 using System.Net.Http;
+using System.Diagnostics;
 using System.Reflection;
 
 namespace LoDHeroPreferencesAnalyzer;
@@ -38,7 +39,7 @@ internal sealed class MainForm : Form
 
     public MainForm()
     {
-        Text = "LoD Hero Preferences Analyzer";
+        Text = $"LoD Hero Preferences Analyzer {ReleaseChecker.CurrentVersion.ToString(3)}";
         StartPosition = FormStartPosition.CenterScreen;
         ClientSize = new Size(680, 480);
         MinimumSize = new Size(460, 300);
@@ -84,6 +85,29 @@ internal sealed class MainForm : Form
 
         skins = CatalogJson.ReadSkins(ReadEmbedded("skins.json"));
         heroCatalog = LoadHeroesAsync();
+        Shown += async (_, _) => await CheckForUpdatesAsync();
+    }
+
+    private async Task CheckForUpdatesAsync()
+    {
+        var latest = await ReleaseChecker.GetLatestAsync();
+        if (latest is null || IsDisposed || Disposing || !IsHandleCreated) return;
+
+        var answer = MessageBox.Show(this,
+            $"A new version ({latest.ToString(3)}) is available.\n" +
+            $"Your version: {ReleaseChecker.CurrentVersion.ToString(3)}.\n\n" +
+            "Open the download page?", "Update available",
+            MessageBoxButtons.YesNo, MessageBoxIcon.Information, MessageBoxDefaultButton.Button2);
+        if (answer != DialogResult.Yes) return;
+
+        try
+        {
+            Process.Start(new ProcessStartInfo(ReleaseChecker.DownloadPage) { UseShellExecute = true });
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(this, "Cannot open the download page:\n" + ex.Message, Text);
+        }
     }
 
     private void Browse()

@@ -7,6 +7,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../src/ReplayAnalyzer.cs" Link="ReplayAnalyzer.cs" />
+    <Compile Include="../src/ReleaseChecker.cs" Link="ReleaseChecker.cs" />
     <EmbeddedResource Include="../data/heroes.json" LogicalName="heroes.json" />
     <EmbeddedResource Include="../data/skins.json" LogicalName="skins.json" />
   </ItemGroup>

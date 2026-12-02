@@ -78,7 +78,19 @@ finally
 {
     Directory.Delete(temp, true);
 }
+var installed = new Version(1, 2, 0, 0);
+Check(ReleaseChecker.FindNewerVersion(ReleaseJson("v1.10.0"), installed) == new Version(1, 10, 0), "Numeric version comparison");
+Check(ReleaseChecker.FindNewerVersion(ReleaseJson("v1.2.0"), installed) is null, "Current version");
+Check(ReleaseChecker.FindNewerVersion(ReleaseJson("v1.1.9"), installed) is null, "Older version");
+Check(ReleaseChecker.FindNewerVersion(ReleaseJson("v2.0.0-beta.1", prerelease: true), installed) is null, "Prerelease ignored");
+Check(ReleaseChecker.FindNewerVersion(ReleaseJson("v2.0.0", draft: true), installed) is null, "Draft ignored");
+Check(ReleaseChecker.FindNewerVersion(ReleaseJson("nightly"), installed) is null, "Invalid release tag");
+Check(ReleaseChecker.FindNewerVersion("invalid JSON", installed) is null, "Invalid GitHub response");
+Check(ReleaseChecker.FindNewerVersion("[]", installed) is null, "Unexpected response type");
 Console.WriteLine("All replay analyzer tests passed.");
+
+static string ReleaseJson(string tag, bool draft = false, bool prerelease = false) =>
+    System.Text.Json.JsonSerializer.Serialize(new { tag_name = tag, draft, prerelease });
 
 static string Read(string name)
 {

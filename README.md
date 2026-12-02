@@ -23,6 +23,13 @@ links are skipped to avoid scanning outside the replay tree or following cycles.
 
 Markers survive copying as plain text. The app does not know which skins a player owns.
 
+## Updates
+
+The installed version is displayed in the window title. On startup, the app checks
+GitHub for a newer published stable release (tags such as `v1.0.0`). If one exists,
+it offers to open the release page in your browser. Updates are never downloaded
+or installed automatically. Failed checks are silent, and do not block analysis.
+
 ## Data
 
 `data/heroes.json` maps stable hero IDs to display names and alternative names.
@@ -39,7 +46,8 @@ The manually maintained reviewed ID list distinguishes no skins from unknown sta
 if new heroes are added later. Rebuild the app after changes to the skin catalog.
 
 No replay contents, player identities, local folder paths or statistics are sent
-over the network. The only request is the public hero-name catalog. Local settings
+over the network. The only requests are to the public hero-name catalog and the
+public GitHub latest-release endpoint. Local settings
 and the cached catalog are stored under `%LOCALAPPDATA%/LoDHeroPreferencesAnalyzer`.
 
 ## Build
