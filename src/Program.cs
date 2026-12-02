@@ -107,7 +107,7 @@ internal sealed class MainForm : Form
             MessageBox.Show(this, "Select your Warcraft III folder first.", Text);
             return;
         }
-        var replayFolder = Path.Combine(folder.Text, "Replay", "Autosaved", "Multiplayer");
+        var replayFolder = Path.Combine(folder.Text, "Replay");
         if (!Directory.Exists(replayFolder))
         {
             MessageBox.Show(this, "Replay folder not found:\n" + replayFolder, Text);
@@ -120,7 +120,7 @@ internal sealed class MainForm : Form
         {
             var heroes = await heroCatalog;
             var report = await Task.Run(() => ReplayAnalyzer.Analyze(
-                Directory.EnumerateFiles(replayFolder, "*.w3g", SearchOption.TopDirectoryOnly),
+                ReplayAnalyzer.EnumerateReplays(replayFolder),
                 heroes, skins));
             if (IsDisposed) return;
             ShowReport(report);

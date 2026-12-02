@@ -8,10 +8,14 @@ A lightweight Windows utility for analyzing hero preferences from LoD replay fil
 2. Click **Calculate my preferences**.
 3. Click **Copy results** to share the complete text.
 
-The app scans only filenames under `Replay/Autosaved/Multiplayer` matching
-`Replay_YYYY_MM_DD_HHMM_Hero Name_LoD_Version.w3g`. Every played hero is included,
-sorted by count (alphabetically on ties). NoHero, Observer, DM and unrelated files
-are ignored. The percentage is the share of matching replays, not verified completed matches.
+The app recursively scans `.w3g` filenames under `Replay` and all its subfolders,
+including archives, matching `Replay_YYYY_MM_DD_HHMM_Hero Name_LoD_Version.w3g`.
+Every catalog hero is listed, including heroes with zero games, sorted by count
+(alphabetically on ties). Unknown names found in replays are preserved. NoHero,
+Observer, DM and unrelated files are ignored. The percentage is the share of
+matching replays, not verified completed matches. Each matching file is counted
+once; duplicate copies in different folders are counted separately. Directory
+links are skipped to avoid scanning outside the replay tree or following cycles.
 
 - `[+]` — skins available
 - `[−]` — no skins available (red)

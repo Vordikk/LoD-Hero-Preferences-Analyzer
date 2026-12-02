@@ -29,7 +29,7 @@ string[] files =
 ];
 
 var report = ReplayAnalyzer.Analyze(files, heroes, skins);
-Check(report.Total == 11 && report.Ignored == 7 && report.Heroes.Length == 8, "Totals");
+Check(report.Total == 11 && report.Ignored == 7 && report.Heroes.Count(x => x.Count > 0) == 8 && report.Heroes.Length == heroes.Heroes.Count + 1, "Totals");
 Check(report.Heroes[0].Name == "Clockwerk Goblin", "Alphabetical tie break");
 Check(report.Heroes.Single(x => x.Name == "Dirty Assassin").Count == 2, "Aliases");
 Check(report.Heroes.Single(x => x.Name == "Bag Bear").Status == SkinStatus.Available, "Bag Bear");
@@ -37,7 +37,14 @@ Check(report.Heroes.Single(x => x.Name == "Lone Druid").Status == SkinStatus.Ava
 Check(report.Heroes.Single(x => x.Name == "New Hero").Status == SkinStatus.Unknown, "Unknown hero");
 Check(report.FormatRow(report.Heroes[0]).StartsWith("[−]"), "No skins marker");
 Check(report.FormatRow(report.Heroes.Single(x => x.Name == "Morphling")).StartsWith("[+]"), "Available marker");
-Check(ReplayAnalyzer.Analyze([], heroes, skins).Total == 0, "Empty input");
+var empty = ReplayAnalyzer.Analyze([], heroes, skins);
+Check(empty.Total == 0 && empty.Heroes.Length == heroes.Heroes.Count, "Empty input includes all heroes");
+Check(empty.Heroes.All(x => x.Count == 0 && empty.FormatRow(x).Contains("(0%)")), "Zero percentages without division by zero");
+Check(empty.Header.Contains("Unique heroes played: 0"), "Zero played heroes in summary");
+Check(report.Header.Contains("Unique heroes played: 8"), "Played hero count excludes zero rows");
+Check(report.Heroes.SkipWhile(x => x.Count > 0).All(x => x.Count == 0), "Unplayed heroes at end");
+Check(report.Heroes.Single(x => x.Name == "Invoker").Status == SkinStatus.Available &&
+    report.Heroes.Single(x => x.Name == "Invoker").Count == 0, "Unplayed hero keeps skin marker");
 var aliases = heroes.BuildAliases();
 Check(heroes.Heroes.Count == 119, "All active heroes");
 Check(aliases["Firecry"] == "SpaceOrc" && aliases["Firefly"] == "SpaceOrc", "Space Orc current and legacy names");
@@ -49,9 +56,28 @@ var renamed = ReplayAnalyzer.Analyze([
     "Replay_2026_12_02_1201_Firecry_LoD_702c.w3g",
     "Replay_2026_12_02_1202_Firefly_LoD_702c.w3g"
 ], heroes, skins);
-Check(renamed.Total == 3 && renamed.Heroes.Length == 1 &&
+Check(renamed.Total == 3 && renamed.Heroes.Count(x => x.Count > 0) == 1 &&
     renamed.Heroes[0].Name == "Space Orc" &&
     renamed.Heroes[0].Status == SkinStatus.Available, "Merge Space Orc replay names");
+var temp = Path.Combine(Path.GetTempPath(), "LoDReplayTest-" + Guid.NewGuid().ToString("N"));
+try
+{
+    var archive = Path.Combine(temp, "Archive", "2024");
+    var autosaved = Path.Combine(temp, "Autosaved", "Multiplayer");
+    Directory.CreateDirectory(archive);
+    Directory.CreateDirectory(autosaved);
+    File.WriteAllText(Path.Combine(temp, "Replay_2026_12_02_1200_Invoker_LoD_702c.w3g"), "");
+    File.WriteAllText(Path.Combine(archive, "Replay_2024_01_01_1200_Invoker_LoD_690.w3g"), "");
+    File.WriteAllText(Path.Combine(autosaved, "Replay_2026_12_02_1201_Invoker_LoD_702c.W3G"), "");
+    File.WriteAllText(Path.Combine(archive, "ignored.txt"), "");
+    var recursive = ReplayAnalyzer.Analyze(ReplayAnalyzer.EnumerateReplays(temp), heroes, skins);
+    Check(recursive.Total == 3 && recursive.Ignored == 0 &&
+        recursive.Heroes.Single(x => x.Name == "Invoker").Count == 3, "Recursive archive scan");
+}
+finally
+{
+    Directory.Delete(temp, true);
+}
 Console.WriteLine("All replay analyzer tests passed.");
 
 static string Read(string name)

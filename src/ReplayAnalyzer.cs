@@ -37,7 +37,7 @@ internal enum SkinStatus { Available, Unavailable, Unknown }
 internal sealed record HeroResult(string Name, int Count, SkinStatus Status);
 internal sealed record Report(int Total, int Ignored, HeroResult[] Heroes)
 {
-    public string Header => $"LoD replays with a selected hero: {Total}\r\nUnique heroes: {Heroes.Length}\r\nIgnored .w3g files: {Ignored}\r\n\r\nAll played heroes:\r\n";
+    public string Header => $"LoD replays with a selected hero: {Total}\r\nUnique heroes played: {Heroes.Count(hero => hero.Count > 0)}\r\nTotal heroes listed: {Heroes.Length}\r\nIgnored .w3g files: {Ignored}\r\n\r\nAll heroes:\r\n";
     public string Legend => "\r\n[+] Skins available | [−] No skins available | [?] Unknown hero / skin status\r\n";
 
     public string FormatRow(HeroResult hero)
@@ -48,7 +48,7 @@ internal sealed record Report(int Total, int Ignored, HeroResult[] Heroes)
             SkinStatus.Unavailable => "[−]",
             _ => "[?]"
         };
-        var percent = (100.0 * hero.Count / Total).ToString("0.##", CultureInfo.InvariantCulture);
+        var percent = (Total == 0 ? 0.0 : 100.0 * hero.Count / Total).ToString("0.##", CultureInfo.InvariantCulture);
         return $"{marker} {hero.Name} — {hero.Count} ({percent}%)\r\n";
     }
 }
@@ -98,6 +98,15 @@ internal static class ReplayAnalyzer
             ? null : hero;
     }
 
+    public static IEnumerable<string> EnumerateReplays(string replayFolder) =>
+        Directory.EnumerateFiles(replayFolder, "*.w3g", new EnumerationOptions
+        {
+            RecurseSubdirectories = true,
+            IgnoreInaccessible = false,
+            AttributesToSkip = FileAttributes.ReparsePoint,
+            MatchCasing = MatchCasing.CaseInsensitive
+        });
+
     public static Report Analyze(IEnumerable<string> filenames, HeroCatalog heroes, SkinCatalog skins)
     {
         var aliases = heroes.BuildAliases();
@@ -117,7 +126,7 @@ internal static class ReplayAnalyzer
                 unknown[name] = unknown.GetValueOrDefault(name) + 1;
         }
 
-        var rows = known.Select(x => new HeroResult(heroes.Heroes[x.Key].Name, x.Value,
+        var rows = heroes.Heroes.Select(x => new HeroResult(x.Value.Name, known.GetValueOrDefault(x.Key),
                 withSkins.Contains(x.Key) ? SkinStatus.Available :
                 reviewed.Contains(x.Key) ? SkinStatus.Unavailable : SkinStatus.Unknown))
             .Concat(unknown.Select(x => new HeroResult(x.Key, x.Value, SkinStatus.Unknown)))
