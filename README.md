@@ -59,11 +59,13 @@ dotnet run --project tests/ReplayAnalyzer.Tests.csproj
 dotnet publish src/LoDHeroPreferencesAnalyzer.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -p:DebugSymbols=false -o artifacts
 ```
 
-Both Windows x64 variants have no console window. GitHub Actions builds both EXEs and uploads them together as a workflow artifact:
+Both Windows x64 variants have no console window. GitHub Actions builds both EXEs, packages each in its own ZIP archive, and uploads the two ZIPs together as a workflow artifact:
 
-- `LoDHeroAnalyzer-Standalone.exe`: includes the .NET runtime.
-- `LoDHeroAnalyzer.exe`: requires the .NET 10 Desktop Runtime (x64).
+- `LoDHeroAnalyzer-Standalone.zip`: contains `LoDHeroAnalyzer-Standalone.exe` with the .NET runtime included.
+- `LoDHeroAnalyzer.zip`: contains `LoDHeroAnalyzer.exe`, which requires the .NET 10 Desktop Runtime (x64).
 
-Pushing a version tag such as `v1.0.0` runs the tests, builds both variants, and creates a single GitHub Release containing both files.
+Extract the desired ZIP before running the EXE.
+
+Pushing a version tag such as `v1.0.0` runs the tests and builds both variants. The workflow creates a GitHub Release if needed, or uploads the ZIP archives to the existing release without changing its title or description. Re-running publication replaces assets with matching names.
 
 MIT License.
