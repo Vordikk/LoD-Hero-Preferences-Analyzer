@@ -14,7 +14,7 @@ sorted by count (alphabetically on ties). NoHero, Observer, DM and unrelated fil
 are ignored. The percentage is the share of matching replays, not verified completed matches.
 
 - `[+]` — skins available
-- `[-]` — no skins available (red)
+- `[−]` — no skins available (red)
 - `[?]` — unknown hero or unreviewed skin status
 
 Markers survive copying as plain text. The app does not know which skins a player owns.
