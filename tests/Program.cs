@@ -38,6 +38,20 @@ Check(report.Heroes.Single(x => x.Name == "New Hero").Status == SkinStatus.Unkno
 Check(report.FormatRow(report.Heroes[0]).StartsWith("[-]"), "No skins marker");
 Check(report.FormatRow(report.Heroes.Single(x => x.Name == "Morphling")).StartsWith("[+]"), "Available marker");
 Check(ReplayAnalyzer.Analyze([], heroes, skins).Total == 0, "Empty input");
+var aliases = heroes.BuildAliases();
+Check(heroes.Heroes.Count == 119, "All active heroes");
+Check(aliases["Firecry"] == "SpaceOrc" && aliases["Firefly"] == "SpaceOrc", "Space Orc current and legacy names");
+Check(aliases["Rylai Crestfall"] == "CM" && aliases["Crystal Maiden"] == "CM", "Full proper name");
+Check(aliases["Darkterror"] == "Void", "Primary proper name");
+Check(!aliases.ContainsKey("Batman") && !aliases.ContainsKey("Merlini"), "Exclude rare alternate names");
+var renamed = ReplayAnalyzer.Analyze([
+    "Replay_2026_12_02_1200_Space Orc_LoD_702c.w3g",
+    "Replay_2026_12_02_1201_Firecry_LoD_702c.w3g",
+    "Replay_2026_12_02_1202_Firefly_LoD_702c.w3g"
+], heroes, skins);
+Check(renamed.Total == 3 && renamed.Heroes.Length == 1 &&
+    renamed.Heroes[0].Name == "Space Orc" &&
+    renamed.Heroes[0].Status == SkinStatus.Available, "Merge Space Orc replay names");
 Console.WriteLine("All replay analyzer tests passed.");
 
 static string Read(string name)
