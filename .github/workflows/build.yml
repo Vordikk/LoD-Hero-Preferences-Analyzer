@@ -34,13 +34,16 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           dotnet publish @common --self-contained false -o artifacts/runtime-required
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          New-Item -ItemType Directory -Force -Path artifacts/release | Out-Null
-          Copy-Item artifacts/standalone/LoDHeroPreferencesAnalyzer.exe artifacts/release/LoDHeroAnalyzer-Standalone.exe
-          Copy-Item artifacts/runtime-required/LoDHeroPreferencesAnalyzer.exe artifacts/release/LoDHeroAnalyzer.exe
+          New-Item -ItemType Directory -Force -Path artifacts/release, artifacts/staging | Out-Null
+          Copy-Item artifacts/standalone/LoDHeroPreferencesAnalyzer.exe artifacts/staging/LoDHeroAnalyzer-Standalone.exe
+          Copy-Item artifacts/runtime-required/LoDHeroPreferencesAnalyzer.exe artifacts/staging/LoDHeroAnalyzer.exe
+          Compress-Archive -LiteralPath artifacts/staging/LoDHeroAnalyzer-Standalone.exe -DestinationPath artifacts/release/LoDHeroAnalyzer-Standalone.zip -CompressionLevel Optimal
+          Compress-Archive -LiteralPath artifacts/staging/LoDHeroAnalyzer.exe -DestinationPath artifacts/release/LoDHeroAnalyzer.zip -CompressionLevel Optimal
       - uses: actions/upload-artifact@v4
         with:
           name: LoD-Hero-Preferences-Analyzer-win-x64
-          path: artifacts/release/*.exe
+          path: artifacts/release/*.zip
+          compression-level: 0
           if-no-files-found: error
   release:
     if: github.ref_type == 'tag' && startsWith(github.ref_name, 'v')
@@ -53,11 +56,15 @@ jobs:
         with:
           name: LoD-Hero-Preferences-Analyzer-win-x64
           path: release
-      - name: Publish one GitHub Release with both EXEs
+      - name: Publish both ZIP archives to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         shell: bash
         run: |
           set -euo pipefail
-          gh release create "$GITHUB_REF_NAME" release/*.exe --verify-tag --title "LoD Hero Preferences Analyzer $GITHUB_REF_NAME" --notes "Choose LoDHeroAnalyzer-Standalone.exe for a bundled .NET runtime, or LoDHeroAnalyzer.exe if .NET 10 Desktop Runtime (x64) is already installed. Both variants have identical functionality."
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" release/*.zip --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" release/*.zip --verify-tag --title "LHA - Version ${GITHUB_REF_NAME#v}" --notes "Choose LoDHeroAnalyzer-Standalone.zip for a bundled .NET runtime, or LoDHeroAnalyzer.zip if .NET 10 Desktop Runtime (x64) is already installed. Extract the EXE before running it. Both variants have identical functionality."
+          fi
