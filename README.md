@@ -22,8 +22,10 @@ Markers survive copying as plain text. The app does not know which skins a playe
 ## Data
 
 `data/heroes.json` maps stable hero IDs to display names and alternative names.
-It is seeded from the October 2026 hero initialization table, class-name comments
-and verified replay examples. Names can be corrected or added independently of the app.
+It contains all 119 active heroes from the October 2026 InitHeroes table, matched
+by rawcode to the November 28 OrcAbilityStrings data. The class name and most
+frequent proper name (first on a tie) are used; Space Orc uses Firecry, retaining
+Firefly as a legacy alias. Names can be corrected or added independently of the app.
 A fixed public GitHub URL is checked on startup; cached or bundled data works offline.
 
 `data/skins.json` records 88 hero IDs with skins from the two December 2026
