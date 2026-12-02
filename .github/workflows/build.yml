@@ -35,8 +35,8 @@ jobs:
           dotnet publish @common --self-contained false -o artifacts/runtime-required
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           New-Item -ItemType Directory -Force -Path artifacts/release | Out-Null
-          Copy-Item artifacts/standalone/LoDHeroPreferencesAnalyzer.exe artifacts/release/LoDHeroPreferencesAnalyzer-win-x64-standalone.exe
-          Copy-Item artifacts/runtime-required/LoDHeroPreferencesAnalyzer.exe artifacts/release/LoDHeroPreferencesAnalyzer-win-x64-runtime-required.exe
+          Copy-Item artifacts/standalone/LoDHeroPreferencesAnalyzer.exe artifacts/release/LoDHeroAnalyzer-Standalone.exe
+          Copy-Item artifacts/runtime-required/LoDHeroPreferencesAnalyzer.exe artifacts/release/LoDHeroAnalyzer.exe
       - uses: actions/upload-artifact@v4
         with:
           name: LoD-Hero-Preferences-Analyzer-win-x64
@@ -60,4 +60,4 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          gh release create "$GITHUB_REF_NAME" release/*.exe --verify-tag --title "LoD Hero Preferences Analyzer $GITHUB_REF_NAME" --notes "Choose standalone for a bundled .NET runtime, or runtime-required if .NET 10 Desktop Runtime (x64) is already installed. Both variants have identical functionality."
+          gh release create "$GITHUB_REF_NAME" release/*.exe --verify-tag --title "LoD Hero Preferences Analyzer $GITHUB_REF_NAME" --notes "Choose LoDHeroAnalyzer-Standalone.exe for a bundled .NET runtime, or LoDHeroAnalyzer.exe if .NET 10 Desktop Runtime (x64) is already installed. Both variants have identical functionality."
