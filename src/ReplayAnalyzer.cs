@@ -38,14 +38,14 @@ internal sealed record HeroResult(string Name, int Count, SkinStatus Status);
 internal sealed record Report(int Total, int Ignored, HeroResult[] Heroes)
 {
     public string Header => $"LoD replays with a selected hero: {Total}\r\nUnique heroes: {Heroes.Length}\r\nIgnored .w3g files: {Ignored}\r\n\r\nAll played heroes:\r\n";
-    public string Legend => "\r\n[+] Skins available | [-] No skins available | [?] Unknown hero / skin status\r\n";
+    public string Legend => "\r\n[+] Skins available | [−] No skins available | [?] Unknown hero / skin status\r\n";
 
     public string FormatRow(HeroResult hero)
     {
         var marker = hero.Status switch
         {
             SkinStatus.Available => "[+]",
-            SkinStatus.Unavailable => "[-]",
+            SkinStatus.Unavailable => "[−]",
             _ => "[?]"
         };
         var percent = (100.0 * hero.Count / Total).ToString("0.##", CultureInfo.InvariantCulture);
