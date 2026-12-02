@@ -1,0 +1,647 @@
+{
+  "heroes": {
+    "VS": {
+      "name": "Vengeful Spirit",
+      "aliases": []
+    },
+    "Zeus": {
+      "name": "Lord of Olympus",
+      "aliases": [
+        "Zeus"
+      ]
+    },
+    "Enchantress": {
+      "name": "Enchantress",
+      "aliases": []
+    },
+    "Morphling": {
+      "name": "Morphling",
+      "aliases": []
+    },
+    "CM": {
+      "name": "Crystal Maiden",
+      "aliases": [
+        "Rylai"
+      ]
+    },
+    "Sven": {
+      "name": "Rogue Knight",
+      "aliases": [
+        "Sven"
+      ]
+    },
+    "NagaSiren": {
+      "name": "Naga Siren",
+      "aliases": [
+        "Slithice"
+      ]
+    },
+    "ES": {
+      "name": "Earthshaker",
+      "aliases": [
+        "Shaker"
+      ]
+    },
+    "Riki": {
+      "name": "Dirty Assassin",
+      "aliases": [
+        "Satyr Assassin",
+        "Rikimaru"
+      ]
+    },
+    "LoneDruid": {
+      "name": "Lone Druid",
+      "aliases": [
+        "Syllabear"
+      ]
+    },
+    "Lina": {
+      "name": "Slayer",
+      "aliases": [
+        "Lina"
+      ]
+    },
+    "Juggernaut": {
+      "name": "Juggernaut",
+      "aliases": [
+        "Yurnero"
+      ]
+    },
+    "Silencer": {
+      "name": "Silencer",
+      "aliases": [
+        "Nortrom"
+      ]
+    },
+    "Treant": {
+      "name": "Treant Protector",
+      "aliases": [
+        "Rooftrellen"
+      ]
+    },
+    "Chieftain": {
+      "name": "Tauren Chieftain",
+      "aliases": []
+    },
+    "Kotl": {
+      "name": "Keeper of the Light",
+      "aliases": [
+        "Ezalor"
+      ]
+    },
+    "Ursa": {
+      "name": "Ursa Warrior",
+      "aliases": [
+        "Ursa"
+      ]
+    },
+    "OgreMagi": {
+      "name": "Ogre Magi",
+      "aliases": []
+    },
+    "Tinker": {
+      "name": "Tinker",
+      "aliases": []
+    },
+    "Furion": {
+      "name": "Prophet",
+      "aliases": [
+        "Natures Prophet",
+        "Nature's Prophet",
+        "Furion"
+      ]
+    },
+    "PL": {
+      "name": "Phantom Lancer",
+      "aliases": []
+    },
+    "Tiny": {
+      "name": "Stone Giant",
+      "aliases": [
+        "Tiny"
+      ]
+    },
+    "Techies": {
+      "name": "Goblin Techies",
+      "aliases": [
+        "Techies"
+      ]
+    },
+    "Chen": {
+      "name": "Holy Knight",
+      "aliases": [
+        "Chen"
+      ]
+    },
+    "Luna": {
+      "name": "Moon Rider",
+      "aliases": [
+        "Luna"
+      ]
+    },
+    "Sniper": {
+      "name": "Dwarven Sniper",
+      "aliases": [
+        "Sniper"
+      ]
+    },
+    "Troll": {
+      "name": "Troll Warlord",
+      "aliases": [
+        "Troll"
+      ]
+    },
+    "Rhasta": {
+      "name": "Shadow Shaman",
+      "aliases": [
+        "Rhasta"
+      ]
+    },
+    "Wisp": {
+      "name": "Guardian Wisp",
+      "aliases": [
+        "Wisp"
+      ]
+    },
+    "Pandaren": {
+      "name": "Pandaren Brewmaster",
+      "aliases": [
+        "Brew Master",
+        "Brewmaster",
+        "Panda"
+      ]
+    },
+    "Centaur": {
+      "name": "Centaur Warchief",
+      "aliases": [
+        "Centaur"
+      ]
+    },
+    "Bounty": {
+      "name": "Bounty Hunter",
+      "aliases": [
+        "Gondar"
+      ]
+    },
+    "DK": {
+      "name": "Dragon Knight",
+      "aliases": [
+        "Knight Davion"
+      ]
+    },
+    "AM": {
+      "name": "Anti-Mage",
+      "aliases": [
+        "Antimage"
+      ]
+    },
+    "Trax": {
+      "name": "Drow Ranger",
+      "aliases": [
+        "Traxex"
+      ]
+    },
+    "Omni": {
+      "name": "Omniknight",
+      "aliases": []
+    },
+    "Beastmaster": {
+      "name": "Beastmaster",
+      "aliases": [
+        "Rexxar"
+      ]
+    },
+    "THD": {
+      "name": "Twin Head Dragon",
+      "aliases": [
+        "Jakiro"
+      ]
+    },
+    "Alchemist": {
+      "name": "Alchemist",
+      "aliases": []
+    },
+    "Potm": {
+      "name": "Priestess of the Moon",
+      "aliases": [
+        "Mirana"
+      ]
+    },
+    "Storm": {
+      "name": "Storm Spirit",
+      "aliases": [
+        "Storm"
+      ]
+    },
+    "Huskar": {
+      "name": "Sacred Warrior",
+      "aliases": [
+        "Huskar"
+      ]
+    },
+    "Lanaya": {
+      "name": "Templar Assassin",
+      "aliases": [
+        "Lanaya"
+      ]
+    },
+    "Puck": {
+      "name": "Faerie Dragon",
+      "aliases": [
+        "Puck"
+      ]
+    },
+    "Clock": {
+      "name": "Clockwerk Goblin",
+      "aliases": [
+        "Clockwerk"
+      ]
+    },
+    "Admiral": {
+      "name": "Admiral",
+      "aliases": [
+        "Kunkka"
+      ]
+    },
+    "WR": {
+      "name": "Windrunner",
+      "aliases": []
+    },
+    "Gyro": {
+      "name": "Gyrocopter",
+      "aliases": []
+    },
+    "Disruptor": {
+      "name": "Disruptor",
+      "aliases": [
+        "Thrall"
+      ]
+    },
+    "Tusk": {
+      "name": "Tuskarr",
+      "aliases": [
+        "Tusk"
+      ]
+    },
+    "Phoenix": {
+      "name": "Phoenix",
+      "aliases": []
+    },
+    "BB": {
+      "name": "Bristleback",
+      "aliases": []
+    },
+    "Rubick": {
+      "name": "Grand Magus",
+      "aliases": [
+        "Rubick"
+      ]
+    },
+    "Xin": {
+      "name": "Ember Spirit",
+      "aliases": []
+    },
+    "Legion": {
+      "name": "Legion Commander",
+      "aliases": []
+    },
+    "Skywrath": {
+      "name": "Skywrath Mage",
+      "aliases": [
+        "Skywrath"
+      ]
+    },
+    "Shredder": {
+      "name": "Goblin Shredder",
+      "aliases": [
+        "Shredder"
+      ]
+    },
+    "Lycan": {
+      "name": "Lycanthrope",
+      "aliases": [
+        "Lycan"
+      ]
+    },
+    "Brood": {
+      "name": "Broodmother",
+      "aliases": []
+    },
+    "PA": {
+      "name": "Phantom Assassin",
+      "aliases": [
+        "Mortred"
+      ]
+    },
+    "Medusa": {
+      "name": "Gorgon",
+      "aliases": [
+        "Medusa"
+      ]
+    },
+    "NightStalker": {
+      "name": "Night Stalker",
+      "aliases": [
+        "Balanar"
+      ]
+    },
+    "Leoric": {
+      "name": "Skeleton King",
+      "aliases": [
+        "Leoric"
+      ]
+    },
+    "Doom": {
+      "name": "Doom Bringer",
+      "aliases": [
+        "Lucifer"
+      ]
+    },
+    "NA": {
+      "name": "Nerubian Assassin",
+      "aliases": []
+    },
+    "Slardar": {
+      "name": "Slithereen Guard",
+      "aliases": [
+        "Slardar"
+      ]
+    },
+    "QoP": {
+      "name": "Queen of Pain",
+      "aliases": [
+        "Akasha"
+      ]
+    },
+    "Bone": {
+      "name": "Bone Fletcher",
+      "aliases": [
+        "Clinkz"
+      ]
+    },
+    "Void": {
+      "name": "Faceless Void",
+      "aliases": []
+    },
+    "Viper": {
+      "name": "Netherdrake",
+      "aliases": [
+        "Viper"
+      ]
+    },
+    "Razor": {
+      "name": "Lightning Revenant",
+      "aliases": [
+        "Razor"
+      ]
+    },
+    "Lifestealer": {
+      "name": "Lifestealer",
+      "aliases": [
+        "N'aix"
+      ]
+    },
+    "Pugna": {
+      "name": "Oblivion",
+      "aliases": [
+        "Pugna"
+      ]
+    },
+    "Tide": {
+      "name": "Tidehunter",
+      "aliases": []
+    },
+    "Bane": {
+      "name": "Bane Elemental",
+      "aliases": [
+        "Atropos"
+      ]
+    },
+    "Necrolyte": {
+      "name": "Necrolyte",
+      "aliases": []
+    },
+    "Pudge": {
+      "name": "Butcher",
+      "aliases": [
+        "Pudge"
+      ]
+    },
+    "Barathrum": {
+      "name": "Spiritbreaker",
+      "aliases": [
+        "Spirit Breaker",
+        "Barathrum"
+      ]
+    },
+    "Weaver": {
+      "name": "Nerubian Weaver",
+      "aliases": [
+        "Weaver"
+      ]
+    },
+    "SF": {
+      "name": "Shadow Fiend",
+      "aliases": [
+        "Nevermore"
+      ]
+    },
+    "SK": {
+      "name": "Sand King",
+      "aliases": [
+        "Crixalis"
+      ]
+    },
+    "Axe": {
+      "name": "Axe",
+      "aliases": []
+    },
+    "BS": {
+      "name": "Bloodseeker",
+      "aliases": [
+        "Strygwyr"
+      ]
+    },
+    "Abaddon": {
+      "name": "Lord of Avernus",
+      "aliases": [
+        "Abaddon"
+      ]
+    },
+    "Spectre": {
+      "name": "Spectre",
+      "aliases": []
+    },
+    "WD": {
+      "name": "Witch Doctor",
+      "aliases": []
+    },
+    "OD": {
+      "name": "Obsidian Destroyer",
+      "aliases": [
+        "Destroyer"
+      ]
+    },
+    "WL": {
+      "name": "Warlock",
+      "aliases": []
+    },
+    "Geomancer": {
+      "name": "Geomancer",
+      "aliases": []
+    },
+    "Dazzle": {
+      "name": "Shadow Priest",
+      "aliases": [
+        "Dazzle"
+      ]
+    },
+    "Pit": {
+      "name": "Pit Lord",
+      "aliases": []
+    },
+    "Zombie": {
+      "name": "Undying",
+      "aliases": []
+    },
+    "DS": {
+      "name": "Dark Seer",
+      "aliases": []
+    },
+    "Kodo": {
+      "name": "Kodo Master",
+      "aliases": [
+        "Chakk",
+        "Kodo Beast"
+      ]
+    },
+    "Enigma": {
+      "name": "Enigma",
+      "aliases": []
+    },
+    "Batrider": {
+      "name": "Batrider",
+      "aliases": []
+    },
+    "AA": {
+      "name": "Ancient Apparition",
+      "aliases": []
+    },
+    "Slark": {
+      "name": "Murloc Nightcrawler",
+      "aliases": [
+        "Slark"
+      ]
+    },
+    "TB": {
+      "name": "Soul Keeper",
+      "aliases": [
+        "Terrorblade"
+      ]
+    },
+    "Leshrak": {
+      "name": "Tormented Soul",
+      "aliases": [
+        "Leshrak",
+        "Leshrac"
+      ]
+    },
+    "SD": {
+      "name": "Shadow Demon",
+      "aliases": [
+        "Eredar"
+      ]
+    },
+    "Lich": {
+      "name": "Lich",
+      "aliases": []
+    },
+    "Banshee": {
+      "name": "Death Prophet",
+      "aliases": [
+        "Krobelus"
+      ]
+    },
+    "Lion": {
+      "name": "Demon Witch",
+      "aliases": [
+        "Lion"
+      ]
+    },
+    "Veno": {
+      "name": "Venomancer",
+      "aliases": []
+    },
+    "Magnus": {
+      "name": "Magnataur",
+      "aliases": [
+        "Magnus"
+      ]
+    },
+    "Visage": {
+      "name": "Necro'lic",
+      "aliases": [
+        "Necrolic",
+        "Visage"
+      ]
+    },
+    "Nessaj": {
+      "name": "Chaos Knight",
+      "aliases": [
+        "Nessaj"
+      ]
+    },
+    "Wyvern": {
+      "name": "Winter Wyvern",
+      "aliases": []
+    },
+    "Zet": {
+      "name": "Arc Warden",
+      "aliases": []
+    },
+    "Earth": {
+      "name": "Earth Spirit",
+      "aliases": []
+    },
+    "Oracle": {
+      "name": "Oracle",
+      "aliases": []
+    },
+    "Sieger": {
+      "name": "Sieger",
+      "aliases": []
+    },
+    "Sage": {
+      "name": "Sage Dragonspawn",
+      "aliases": [
+        "Dragonspawn Sage"
+      ]
+    },
+    "Invoker": {
+      "name": "Invoker",
+      "aliases": []
+    },
+    "Queen": {
+      "name": "Talon Queen",
+      "aliases": [
+        "Alyra"
+      ]
+    },
+    "SpaceOrc": {
+      "name": "Space Orc",
+      "aliases": []
+    },
+    "FireLord": {
+      "name": "Fire Lord",
+      "aliases": [
+        "Firelord"
+      ]
+    },
+    "BagBear": {
+      "name": "Bag Bear",
+      "aliases": [
+        "Bagbear"
+      ]
+    }
+  }
+}

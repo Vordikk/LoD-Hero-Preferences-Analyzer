@@ -1,2 +1,51 @@
-# LoD-Hero-Preferences-Analyzer
-A lightweight tool for analyzing hero preferences from LoD replay filenames.
+# LoD Hero Preferences Analyzer
+
+A lightweight Windows utility for analyzing hero preferences from LoD replay filenames.
+
+## Usage
+
+1. Select the Warcraft III folder.
+2. Click **Calculate my preferences**.
+3. Click **Copy results** to share the complete text.
+
+The app scans only filenames under `Replay/Autosaved/Multiplayer` matching
+`Replay_YYYY_MM_DD_HHMM_Hero Name_LoD_Version.w3g`. Every played hero is included,
+sorted by count (alphabetically on ties). NoHero, Observer, DM and unrelated files
+are ignored. The percentage is the share of matching replays, not verified completed matches.
+
+- `[+]` — skins available
+- `[-]` — no skins available (red)
+- `[?]` — unknown hero or unreviewed skin status
+
+Markers survive copying as plain text. The app does not know which skins a player owns.
+
+## Data
+
+`data/heroes.json` maps stable hero IDs to display names and alternative names.
+It is seeded from the October 2026 hero initialization table, class-name comments
+and verified replay examples. Names can be corrected or added independently of the app.
+A fixed public GitHub URL is checked on startup; cached or bundled data works offline.
+
+`data/skins.json` records 88 hero IDs with skins from the two December 2026
+skin initialization functions. Comments, Dota-only entries and extra cosmetic
+bonuses are excluded. Bag Bear and Lone Druid remain separate heroes.
+The manually maintained reviewed ID list distinguishes no skins from unknown status
+if new heroes are added later. Rebuild the app after changes to the skin catalog.
+
+No replay contents, player identities, local folder paths or statistics are sent
+over the network. The only request is the public hero-name catalog. Local settings
+and the cached catalog are stored under `%LOCALAPPDATA%/LoDHeroPreferencesAnalyzer`.
+
+## Build
+
+Requires the .NET 10 SDK. On Windows:
+
+```powershell
+dotnet run --project tests/ReplayAnalyzer.Tests.csproj
+dotnet publish src/LoDHeroPreferencesAnalyzer.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -p:DebugSymbols=false -o artifacts
+```
+
+The Windows x64 EXE needs no installed .NET runtime and has no console window.
+GitHub Actions builds and uploads the EXE as a workflow artifact.
+
+MIT License.
