@@ -6,7 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AssemblyName>LoDHeroPreferencesAnalyzer</AssemblyName>
-    <Version>0.1.0</Version>
+    <Version>1.0.1</Version>
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="../data/heroes.json" LogicalName="heroes.json" />
